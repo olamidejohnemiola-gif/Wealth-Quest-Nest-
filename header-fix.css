@@ -1,0 +1,80 @@
+/* WQN header: fixed + glass blur + compact language button */
+:root{--hdr-h:76px}
+html{scroll-padding-top:var(--hdr-h)}
+
+/* Fixed, see-through header */
+.main-header{
+  position:fixed !important;
+  top:0;left:0;right:0;width:100%;
+  z-index:9999;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  transition:transform .3s ease;
+}
+/* The blur lives on a pseudo-element so the mobile menu is never trapped inside the header */
+.main-header::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(8,8,8,.32);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  backdrop-filter:blur(16px) saturate(160%);
+  border-bottom:1px solid rgba(212,175,55,.18);
+  transition:background .3s ease;
+}
+.main-header.scrolled::before{background:rgba(8,8,8,.55)}
+.main-header .header-container{position:relative}
+
+/* Content starts below the fixed header (the home hero goes underneath it) */
+main{padding-top:var(--hdr-h)}
+main:has(> #home){padding-top:0}
+
+/* Compact language button */
+.lang-wrap{position:relative;display:flex;align-items:center;margin-left:10px;flex:0 0 auto}
+.lang-btn{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(212,175,55,.45);
+  color:#f5c542;font-size:22px;cursor:pointer;padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.lang-btn:hover,.lang-wrap.open .lang-btn{background:rgba(212,175,55,.2)}
+.lang-wrap .nav-language{
+  display:none !important;
+  position:absolute;top:calc(100% + 12px);right:0;
+  min-width:200px;padding:12px 14px;margin:0;
+  background:rgba(12,12,12,.85);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border:1px solid rgba(212,175,55,.35);border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  z-index:1;
+}
+.lang-wrap.open .nav-language{display:block !important}
+.lang-wrap .nav-language-icon,
+.lang-wrap .nav-language strong{display:none !important}
+.lang-wrap .nav-language-content{display:block;margin:0;padding:0}
+
+/* Google Translate widget clean-up */
+.lang-wrap .goog-te-gadget{font-size:0 !important;color:transparent !important}
+.lang-wrap .goog-te-gadget .goog-te-combo,
+.lang-wrap .goog-te-gadget-simple{
+  font-size:14px !important;width:100%;
+  background:transparent !important;border:0 !important;padding:0 !important;
+}
+.lang-wrap .goog-te-gadget-simple .goog-te-menu-value,
+.lang-wrap .goog-te-gadget-simple .goog-te-menu-value span{
+  color:#fff !important;font-family:'Poppins',sans-serif !important;
+}
+.lang-wrap .goog-te-gadget-simple img{display:none !important}
+.lang-wrap .goog-logo-link,.lang-wrap .goog-te-gadget span a{display:none !important}
+/* Kill Google's top banner and the body offset it adds */
+body > .skiptranslate,.goog-te-banner-frame{display:none !important}
+body{top:0 !important}
+#goog-gt-tt,.goog-tooltip,.goog-te-balloon-frame{display:none !important}
+.goog-text-highlight{background:none !important;box-shadow:none !important}
+
+@media (max-width:480px){
+  .lang-btn{width:36px;height:36px;font-size:20px}
+  .lang-wrap{margin-left:8px}
+}
